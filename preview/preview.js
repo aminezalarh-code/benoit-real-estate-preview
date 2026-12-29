@@ -31,6 +31,7 @@ const ANSWERS = {
 		if (answer.form === 'save') list.invite(body);
 		return reply(JSON.stringify({ ...answer, html: answer.html.replace(/<\/div>$/, `${answer.form === 'save' ? NO_EMAIL : NOT_SENT}</div>`) }));
 	},
+	chat: () => real(new URL('data/chat.json', import.meta.url)),
 	me: (url, body) => {
 		if (body && list.current()) list.change(body);
 		const mine = list.current();

@@ -1,4 +1,4 @@
-/* Forms, calculators, charts and the chatbot loader. No libraries. */
+/* Forms, calculators, charts and the chat. No libraries. */
 ( () => {
 	'use strict';
 
@@ -361,7 +361,29 @@
 		} );
 	} );
 
-	/* ---------- Chatbot: load it only once the visitor is active ---------- */
+	/* ---------- Chatbot: its script and its answers come with the first click ---------- */
+
+	const opener = document.querySelector( '[data-benoit-bot]' );
+	if ( opener ) {
+		let toggle;
+		opener.hidden = false;
+		opener.addEventListener( 'click', async () => {
+			if ( opener.hasAttribute( 'aria-busy' ) ) {
+				return;
+			}
+			opener.setAttribute( 'aria-busy', 'true' );
+			try {
+				toggle ??= await ( await import( opener.dataset.benoitBot ) ).start( opener );
+				toggle();
+			} catch {
+				location.href = opener.dataset.instead;
+			} finally {
+				opener.removeAttribute( 'aria-busy' );
+			}
+		} );
+	}
+
+	/* ---------- Chat of another company: load it only once the visitor is active ---------- */
 
 	const chat = document.getElementById( 'benoit-chat' );
 	if ( chat ) {

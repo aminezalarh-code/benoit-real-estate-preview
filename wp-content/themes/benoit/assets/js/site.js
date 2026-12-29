@@ -1,4 +1,4 @@
-/* Menu, rows that scroll sideways, quick forms in a window, and call and text tracking. */
+/* Menu, rows that scroll sideways, quick forms in a window, and tracking of calls, texts and WhatsApp. */
 ( () => {
 	'use strict';
 
@@ -24,6 +24,16 @@
 			toggle( false );
 			openItem( null );
 		} );
+	}
+
+	/* ---------- The menu lies on the top of the page. It stays while the page scrolls, on its own ground then ---------- */
+
+	const page = document.querySelector( '#content' );
+	if ( header && page ) {
+		const settle = () => header.classList.toggle( 'is-stuck', page.getBoundingClientRect().top < -16 );
+		header.classList.add( 'can-stick' );
+		addEventListener( 'scroll', settle, { passive: true } );
+		settle();
 	}
 
 	/* ---------- Pages under a menu item: with the pointer, the arrow or the keyboard ---------- */
@@ -170,12 +180,12 @@
 		} );
 	}
 
-	/* ---------- Tell analytics about calls and texts, when it is switched on ---------- */
+	/* ---------- Tell analytics about calls, texts and WhatsApp, when it is switched on ---------- */
 
 	document.addEventListener( 'click', ( event ) => {
-		const link = event.target.closest( 'a[href^="tel:"], a[href^="sms:"]' );
+		const link = event.target.closest( 'a[href^="tel:"], a[href^="sms:"], a[href^="https://wa.me/"]' );
 		if ( link && typeof window.gtag === 'function' ) {
-			window.gtag( 'event', link.protocol === 'tel:' ? 'click_to_call' : 'click_to_text' );
+			window.gtag( 'event', { 'tel:': 'click_to_call', 'sms:': 'click_to_text' }[ link.protocol ] ?? 'click_to_whatsapp' );
 		}
 	} );
 } )();

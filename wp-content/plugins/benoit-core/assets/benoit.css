@@ -1576,6 +1576,359 @@ html:has(:is(.benoit-window, .benoit-photos)[open]) {
 	}
 }
 
+/* ---------- WhatsApp and the chatbot, bottom right ---------- */
+
+.benoit-corner {
+	--button: 3.5rem;
+
+	position: fixed;
+	z-index: 14;
+	right: max(1.25rem, env(safe-area-inset-right));
+	bottom: 1.25rem;
+	display: grid;
+	gap: 0.75rem;
+}
+
+/* The chat of another company has its own button in the corner. */
+.benoit-corner.is-raised {
+	bottom: 6.5rem;
+}
+
+.benoit-corner.is-open {
+	z-index: 25;
+}
+
+.menu-open .benoit-corner {
+	display: none;
+}
+
+.benoit-corner-button {
+	display: grid;
+	place-items: center;
+	width: var(--button);
+	height: var(--button);
+	padding: 0;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background: var(--navy);
+	box-shadow: 0 4px 16px rgb(32 37 50 / 0.32);
+	color: #fff;
+	cursor: pointer;
+	transition: background-color 0.15s;
+}
+
+.benoit-corner-button.is-whatsapp {
+	background: #1a9e4b;
+}
+
+.benoit-corner-button.is-whatsapp:hover {
+	background: #137a39;
+}
+
+.benoit-corner-button.is-chat:hover,
+.benoit-corner-button[aria-expanded="true"] {
+	background: var(--crimson);
+}
+
+.benoit-corner-button[aria-busy] {
+	opacity: 0.75;
+	cursor: progress;
+}
+
+.benoit-corner-button:focus-visible {
+	outline: 3px solid var(--navy-deep);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 7px #fff;
+}
+
+.benoit-corner svg {
+	width: 1.75rem;
+	height: 1.75rem;
+	fill: none;
+	stroke: currentcolor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.8;
+}
+
+.benoit-corner .is-chat path:last-child {
+	stroke-width: 2.6;
+}
+
+.benoit-corner .is-whatsapp svg {
+	fill: currentcolor;
+	stroke: none;
+}
+
+.benoit-chat {
+	position: absolute;
+	right: calc(100% + 0.9rem);
+	bottom: 0;
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	overflow: hidden;
+	width: 24rem;
+	height: min(36rem, 100vh - 2.5rem);
+	border-radius: var(--soft);
+	background: #fff;
+	box-shadow: 0 0 0 1px rgb(32 37 50 / 0.12), 0 12px 40px rgb(32 37 50 / 0.35);
+	color: var(--body);
+	font-size: 1rem;
+	line-height: 1.5;
+}
+
+.benoit-chat[hidden] {
+	display: none;
+}
+
+.benoit-chat:focus {
+	outline: 0;
+}
+
+.benoit-chat p {
+	margin: 0;
+}
+
+/* The same boards as at the top of the pages. */
+.benoit-chat-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.85rem 0.6rem 0.85rem 1.25rem;
+	background: var(--navy) linear-gradient(to bottom, rgb(255 255 255 / 0.075) 0 1px, rgb(255 255 255 / 0.025) 1px, rgb(20 24 34 / 0.06) calc(100% - 3px), rgb(20 24 34 / 0.34) calc(100% - 1px)) 0 0 / 100% 1.15rem;
+	color: #fff;
+}
+
+.benoit-chat-head :is(strong, p > span) {
+	display: block;
+}
+
+.benoit-chat-head strong {
+	font-family: var(--serif, Georgia, serif);
+	font-size: 1.25rem;
+	font-weight: 400;
+	line-height: 1.3;
+}
+
+.benoit-chat-head p > span {
+	font-size: 0.9375rem;
+}
+
+.benoit-chat-close,
+.benoit-chat-form button {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 0;
+	border-radius: var(--radius);
+	background: none;
+	color: #fff;
+	cursor: pointer;
+}
+
+.benoit-chat-close:hover {
+	background: rgb(255 255 255 / 0.15);
+}
+
+.benoit-chat-close:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: -3px;
+}
+
+.benoit-chat-log {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	overflow-y: auto;
+	padding: 1.1rem 1.1rem 1.4rem;
+	overscroll-behavior: contain;
+}
+
+.benoit-chat-log:focus-visible,
+.benoit-chat-log :focus-visible {
+	outline: 2px solid var(--navy);
+	outline-offset: 2px;
+}
+
+.benoit-chat-log:focus-visible {
+	outline-offset: -3px;
+}
+
+.benoit-chat-line {
+	flex: none;
+	max-width: 92%;
+	overflow-wrap: anywhere;
+}
+
+.benoit-chat-line > p {
+	padding: 0.65rem 0.9rem;
+	border-radius: var(--soft);
+	border-bottom-left-radius: 2px;
+	background: var(--mist);
+	color: #2c3344;
+}
+
+.benoit-chat-line.is-you {
+	align-self: end;
+	margin-top: 0.5rem;
+}
+
+.benoit-chat-line.is-you > p {
+	border-bottom-left-radius: var(--soft);
+	border-bottom-right-radius: 2px;
+	background: var(--navy);
+	color: #fff;
+}
+
+.benoit-chat-line ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0.6rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.benoit-chat-line li {
+	margin: 0;
+}
+
+.benoit-chat-line a {
+	display: block;
+	padding: 0.72rem 1rem;
+	border-radius: var(--radius);
+	background: var(--crimson);
+	color: #fff;
+	font-weight: 600;
+	line-height: 1.35;
+	text-decoration: none;
+}
+
+.benoit-chat-line li + li a {
+	box-shadow: inset 0 0 0 2px var(--navy);
+	background: #fff;
+	color: var(--navy);
+}
+
+.benoit-chat-line a:hover,
+.benoit-chat-line li + li a:hover {
+	background: var(--navy);
+	color: #fff;
+}
+
+.benoit-chat-more {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 0.35rem;
+}
+
+.benoit-chat-more button {
+	min-height: 2.75rem;
+	padding: 0.45rem 1rem;
+	border: 1px solid var(--field, #7d87a3);
+	border-radius: 1.4rem;
+	background: #fff;
+	color: var(--navy);
+	font: inherit;
+	line-height: 1.3;
+	text-align: left;
+	cursor: pointer;
+}
+
+.benoit-chat-more button:hover {
+	border-color: var(--navy);
+	background: var(--mist);
+}
+
+.benoit-chat-form {
+	display: flex;
+	gap: 0.5rem;
+	padding: 0.75rem;
+	border-top: 1px solid var(--line);
+}
+
+.benoit-chat-form input {
+	flex: 1;
+	min-width: 0;
+	height: 2.75rem;
+	padding: 0 0.9rem;
+	border: 1px solid var(--field, #7d87a3);
+	border-radius: var(--radius);
+	background: #fff;
+	color: #2c3344;
+	font: inherit;
+}
+
+.benoit-chat-form input::placeholder {
+	color: #5b6377;
+	opacity: 1;
+}
+
+.benoit-chat-form button {
+	background: var(--crimson);
+}
+
+.benoit-chat-form button:hover {
+	background: var(--crimson-deep);
+}
+
+.benoit-chat-form :focus-visible {
+	outline: 2px solid var(--navy);
+	outline-offset: 2px;
+}
+
+@media (max-width: 899.98px) {
+	.benoit-corner {
+		--button: 3.25rem;
+
+		right: max(0.9rem, env(safe-area-inset-right));
+		bottom: calc(4.4rem + env(safe-area-inset-bottom));
+		grid-auto-flow: column;
+		gap: 0.6rem;
+	}
+
+	.benoit-corner.is-raised {
+		bottom: calc(9.5rem + env(safe-area-inset-bottom));
+	}
+
+	.benoit-corner.is-open .benoit-corner-button {
+		visibility: hidden;
+	}
+
+	.benoit-chat {
+		position: fixed;
+		right: 0.6rem;
+		bottom: calc(0.6rem + max(var(--covered, 0px), env(safe-area-inset-bottom)));
+		width: min(26rem, 100vw - 1.2rem);
+		height: min(36rem, var(--seen, 100vh) - 1.2rem);
+	}
+
+	body:has(.benoit-corner) .benoit-toast {
+		bottom: calc(8.4rem + env(safe-area-inset-bottom));
+	}
+}
+
+@media (forced-colors: active) {
+	.benoit-corner-button,
+	.benoit-chat,
+	.benoit-chat-line > p {
+		border: 1px solid;
+	}
+}
+
+@media print {
+	.benoit-corner {
+		display: none;
+	}
+}
+
 .benoit-photos {
 	width: 100vw;
 	max-width: none;
