@@ -84,18 +84,27 @@
 		show();
 	};
 
-	/** Reads or changes the list on the server. */
+	/** Reads or changes the list on the server. Answers may arrive in another order, so only the one to the last question counts. */
+	let asked = 0;
 	const ask = async ( values ) => {
+		const turn = ++asked;
 		const response = await fetch( `${ core.api }me`, values ? { method: 'POST', body: new URLSearchParams( values ) } : { cache: 'no-store' } );
 		if ( ! response.ok ) {
 			throw new Error( `List: ${ response.status }` );
 		}
 		const state = await response.json();
-		account = state.in;
-		if ( account ) {
+		if ( turn !== asked ) {
+			return;
+		}
+		if ( state.in ) {
 			homes = state.homes;
 			searches = state.searches;
+			mine = [];
+		} else if ( account ) { // Signed out in the meantime, here or on another device. Only homes that were never on the list stay.
+			homes = mine;
+			searches = [];
 		}
+		account = state.in;
 		keep();
 	};
 
@@ -111,6 +120,12 @@
 		}
 		try {
 			await ask( { [ on ? 'save' : 'drop' ]: ref } );
+			if ( ! account && on ) {
+				homes = [ ref, ...homes.filter( ( item ) => item !== ref ) ];
+				keep();
+				say( 'Saved on this device.', 'Keep it on all my devices', () => openWindow() );
+				return;
+			}
 			say( on ? 'Saved to your list.' : 'Removed from your list.' );
 		} catch {
 			homes = before;
@@ -167,6 +182,10 @@
 		}
 		try {
 			await ask( { search: url } );
+			if ( ! account ) {
+				openWindow( url );
+				return;
+			}
 			say( 'Search saved. We email you when a new home fits.', 'See my list', () => ( location.href = core.list ) );
 		} catch {
 			say( 'That did not work. Please try again.' );
