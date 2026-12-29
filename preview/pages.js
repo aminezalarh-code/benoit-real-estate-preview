@@ -48,12 +48,13 @@ const showList = (page) => {
 	}
 	const mine = list.current();
 	if (mine) {
-		page.querySelectorAll('.lead, [data-benoit-local], .my-start, .my-forms').forEach((part) => part.remove());
+		document.querySelector('.page-head .lead')?.remove();
+		page.querySelectorAll('[data-benoit-local], .my-start, .my-forms').forEach((part) => part.remove());
 		page.insertAdjacentHTML('beforeend', search.myHomes(mine));
 	}
 	if (Object.hasOwn(site.notes, note ?? '')) {
 		const about = { yes: NO_EMAIL, no: '<p class="benoit-source">This preview sends no email, and this browser has no list for that address.</p>' }[query.get('list')] ?? '';
-		page.querySelector('.page-head').insertAdjacentHTML('afterend', `<p class="benoit-empty" role="status">${site.notes[note]}</p>${about}`);
+		page.insertAdjacentHTML('afterbegin', `<p class="benoit-empty" role="status">${site.notes[note]}</p>${about}`);
 	}
 	page.addEventListener('submit', (event) => {
 		const form = event.target;

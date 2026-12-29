@@ -1,5 +1,7 @@
 /* Benoit Real Estate Group.
-   Order: fonts, base, header, map, home page, ordinary pages, guides, reports, team,
+   The look comes from the streets around the office: clapboard siding (.boards), photos in white window frames
+   (.window), and the roof of the house in the logo.
+   Order: fonts, base, siding and windows, header, map, home page, ordinary pages, guides, reports, team,
    listings, blog, footer, quick forms, print. Forms and tables are in the plugin's benoit.css. */
 
 /* ---------- Fonts ---------- */
@@ -259,6 +261,75 @@ dd {
 	a {
 		transition: none;
 	}
+}
+
+/* ---------- Siding and windows ---------- */
+
+/* Clapboard: every board catches light on its upper edge and throws a shadow on the one below. */
+.boards,
+.is-quick-link {
+	--board: 1.75rem;
+
+	background-color: var(--navy);
+	background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.075) 0 1px, rgb(255 255 255 / 0.025) 1px, rgb(20 24 34 / 0.06) calc(100% - 3px), rgb(20 24 34 / 0.34) calc(100% - 1px));
+	background-size: 100% var(--board);
+	color: #dfe3ee;
+}
+
+.boards :is(h1, h2, h3),
+.boards .lead strong {
+	color: #fff;
+}
+
+.boards a:not([class]) {
+	color: inherit;
+}
+
+.boards :focus-visible {
+	outline-color: #fff;
+}
+
+/* White again where a white card or a window lies on the siding. */
+.boards :is(.window, .benoit-search-box) :focus-visible {
+	outline-color: var(--crimson);
+}
+
+.boards .benoit-button.is-quiet {
+	border-color: rgb(255 255 255 / 0.75);
+	color: #fff;
+}
+
+.boards .benoit-button.is-quiet:hover {
+	border-color: #fff;
+	background: #fff;
+	color: var(--navy);
+}
+
+/* White casing, and a sill that is a little wider than the window. */
+.window {
+	position: relative;
+	border: solid #fff;
+	border-width: clamp(6px, 0.9vw, 11px);
+	background: #fff;
+	box-shadow: 0 0 0 1px rgb(32 37 50 / 0.12), 0 1.4rem 2.6rem -0.6rem rgb(20 24 34 / 0.42);
+}
+
+.window::after {
+	position: absolute;
+	z-index: 1;
+	right: calc(-1 * clamp(12px, 1.7vw, 22px));
+	bottom: calc(-1.7 * clamp(6px, 0.9vw, 11px));
+	left: calc(-1 * clamp(12px, 1.7vw, 22px));
+	height: clamp(8px, 1vw, 13px);
+	background: #fff;
+	box-shadow: 0 0 0 1px rgb(32 37 50 / 0.12), 0 6px 8px -2px rgb(20 24 34 / 0.28);
+	content: "";
+	pointer-events: none;
+}
+
+.window img {
+	display: block;
+	width: 100%;
 }
 
 /* ---------- Header ---------- */
@@ -1152,23 +1223,31 @@ dd {
 .quick {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 0.6rem;
 	margin: 0;
 	padding: 0;
+	border-radius: var(--radius);
+	background: #fff;
+	box-shadow: 0 0 0 1px rgb(32 37 50 / 0.08), 0 1rem 2.4rem -0.6rem rgb(20 24 34 / 0.3);
 	list-style: none;
+}
+
+.quick li:nth-child(even) {
+	border-left: 1px solid var(--line);
+}
+
+.quick li:nth-child(n + 3) {
+	border-top: 1px solid var(--line);
 }
 
 .quick a {
 	position: relative;
 	display: block;
 	height: 100%;
-	padding: 1.05rem 2.6rem 1.1rem 1.15rem;
-	border-radius: var(--radius);
-	background: var(--navy);
-	color: #fff;
+	padding: 1.2rem 2.5rem 1.25rem 1.35rem;
+	color: var(--body);
 	line-height: 1.35;
 	text-decoration: none;
-	transition: background-color 0.15s;
+	transition: background-color 0.15s, color 0.15s;
 }
 
 .quick strong,
@@ -1176,37 +1255,41 @@ dd {
 	display: block;
 }
 
-.quick a strong {
-	color: inherit;
-	font-size: 1.125rem;
-	font-weight: 600;
+.quick strong {
+	color: var(--navy-deep);
+	font-family: var(--serif);
+	font-size: 1.3125rem;
+	font-weight: 400;
 	line-height: 1.25;
+	transition: color 0.15s;
 }
 
 .quick span {
 	margin-top: 0.3rem;
-	color: #cdd3e2;
 	font-size: 0.9375rem;
 }
 
 .quick .icon {
 	position: absolute;
-	top: 1.05rem;
-	right: 0.85rem;
-	transition: transform 0.15s;
+	top: 1.35rem;
+	right: 0.9rem;
+	color: var(--crimson);
+	transition: transform 0.15s, color 0.15s;
 }
 
-.quick a:hover {
+.quick a:hover,
+.quick a:hover :is(strong, .icon) {
 	background: var(--crimson);
-	color: #fff;
-}
-
-.quick a:hover span {
 	color: #fff;
 }
 
 .quick a:hover .icon {
 	transform: translateX(3px);
+}
+
+.quick a:focus-visible {
+	outline-color: var(--crimson);
+	outline-offset: -3px;
 }
 
 .quick a[aria-busy] {
@@ -1217,13 +1300,38 @@ dd {
 	grid-template-columns: 1fr;
 }
 
+.quick.is-list li:nth-child(n + 2) {
+	border-top: 1px solid var(--line);
+	border-left: 0;
+}
+
 @media (max-width: 479.98px) {
 	.quick a {
-		padding: 0.95rem 2.2rem 1rem 1rem;
+		padding: 1rem 2rem 1.05rem 1rem;
+	}
+
+	.quick strong {
+		font-size: 1.1875rem;
+	}
+
+	.quick .icon {
+		top: 1.05rem;
+		right: 0.6rem;
 	}
 
 	.quick:not(.is-list) span {
 		display: none;
+	}
+}
+
+@media (min-width: 900px) {
+	.quick:not(.is-list) {
+		grid-template-columns: repeat(4, 1fr);
+	}
+
+	.quick:not(.is-list) li:nth-child(n + 2) {
+		border-top: 0;
+		border-left: 1px solid var(--line);
 	}
 }
 
@@ -1235,22 +1343,20 @@ dd {
 	--shore: calc(var(--photo) * 0.525);
 
 	position: relative;
-	padding-bottom: 1.5rem;
 	background: var(--navy-deep);
 	color: #dfe3ee;
-	overflow: hidden;
 }
 
 .hero-photo {
 	position: absolute;
-	inset: 0 0 auto;
-	height: var(--photo);
+	inset: 0;
+	overflow: hidden;
 }
 
 .hero-photo img {
 	display: block;
 	width: 100%;
-	height: 100%;
+	height: var(--photo);
 	object-fit: cover;
 	object-position: 65% 0;
 }
@@ -1291,8 +1397,8 @@ dd {
 
 .hero h1 {
 	color: #fff;
-	font-size: clamp(2.35rem, 1.65rem + 2.6vw, 3.5rem);
-	line-height: 1.08;
+	font-size: clamp(2.45rem, 1.5rem + 3.5vw, 4.4rem);
+	line-height: 1.04;
 	text-shadow: 0 1px 14px rgb(20 24 34 / 0.55);
 }
 
@@ -1334,42 +1440,19 @@ dd {
 	outline-color: #fff;
 }
 
+.hero .benoit-search-box :focus-visible {
+	outline-color: var(--crimson);
+}
+
+/* The card with the four links lies half on the photo and half on the page. */
 .hero .quick {
-	gap: 0;
-	margin-top: 1.5rem;
-	border-top: 1px solid rgb(255 255 255 / 0.24);
-}
-
-.hero .quick a {
-	padding: 1rem 2rem 1rem 0;
-	border-radius: 0;
-	background: none;
-}
-
-.hero .quick li:nth-child(even) a {
-	padding-left: 1.1rem;
-	border-left: 1px solid rgb(255 255 255 / 0.24);
-}
-
-.hero .quick li:nth-child(n + 3) {
-	border-top: 1px solid rgb(255 255 255 / 0.24);
-}
-
-.hero .quick .icon {
-	top: 1rem;
-	right: 0.6rem;
-}
-
-.hero .quick a:hover {
-	background: linear-gradient(var(--crimson), var(--crimson)) 0 0 / 100% 3px no-repeat;
+	margin: 2rem 0 -3.25rem;
 }
 
 @media (min-width: 900px) {
 	/* On a low screen the text climbs into the buildings, so that the search box stays in view. */
 	.hero {
-		--shore: min(var(--photo) * 0.525, max(20rem, 100svh - 26rem));
-
-		padding-bottom: 0;
+		--shore: min(var(--photo) * 0.525, max(17rem, 100svh - 29rem));
 	}
 
 	.hero-row {
@@ -1397,27 +1480,7 @@ dd {
 	}
 
 	.hero .quick {
-		grid-template-columns: repeat(4, 1fr);
-		margin-top: 1.75rem;
-	}
-
-	.hero .quick li:nth-child(n) a {
-		padding: 1.15rem 2.25rem 1.5rem 1.35rem;
-		border-left: 1px solid rgb(255 255 255 / 0.24);
-	}
-
-	.hero .quick li:first-child a {
-		padding-left: 0;
-		border-left: 0;
-	}
-
-	.hero .quick li:nth-child(n + 3) {
-		border-top: 0;
-	}
-
-	.hero .quick .icon {
-		top: 1.15rem;
-		right: 0.85rem;
+		margin-top: 2.25rem;
 	}
 }
 
@@ -1443,20 +1506,30 @@ dd {
 /* ---------- Home: value question ---------- */
 
 .worth {
-	background: var(--navy);
-	color: #d6dbe8;
+	background-color: var(--crimson-deep);
+	color: #fbe9ed;
+}
+
+.worth .benoit-button {
+	border-color: var(--navy-deep);
+	background: var(--navy-deep);
+}
+
+.worth .benoit-button:hover {
+	border-color: #fff;
+	background: #fff;
+	color: var(--navy-deep);
 }
 
 .worth-row {
 	display: grid;
 	gap: 1.75rem 5rem;
 	align-items: center;
-	padding-block: clamp(3rem, 6vw, 4.75rem);
+	padding-block: clamp(3.25rem, 7vw, 5.75rem);
 }
 
 .worth h2 {
 	margin-bottom: 0.75rem;
-	color: #fff;
 }
 
 .worth p {
@@ -1522,14 +1595,17 @@ dd {
 	padding-block: var(--space);
 }
 
-.home-listings,
-.home-people,
-.home-posts {
-	padding-top: 0;
+.home-towns {
+	padding-top: calc(var(--space) + 3.25rem);
 }
 
+/* Room for the window that hangs out of the siding. */
 .home-manage + .home-listings {
-	padding-top: var(--space);
+	padding-top: calc(var(--space) + 2rem);
+}
+
+.home-search + .home-people {
+	padding-top: 0;
 }
 
 .home-note {
@@ -1539,35 +1615,46 @@ dd {
 
 .town-cards {
 	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 0.6rem;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.25rem 0.75rem;
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
+/* Each photo has the shape of a house. The roof turns red under the pointer, like the one in the logo. */
 .town-cards li {
 	position: relative;
 	display: grid;
 	aspect-ratio: 2 / 3;
-	background: var(--navy);
-	overflow: hidden;
+	container-type: inline-size;
 }
 
 .town-cards li > * {
 	grid-area: 1 / 1;
 }
 
+.town-cards li::before {
+	z-index: 1;
+	grid-area: 1 / 1;
+	height: calc(11cqw + 9px);
+	background: var(--navy);
+	clip-path: polygon(50% 0, 100% 11cqw, 100% 100%, 50% 9px, 0 100%, 0 11cqw);
+	content: "";
+	transition: background-color 0.2s;
+}
+
+.town-cards li:is(:hover, :focus-within)::before {
+	background: var(--crimson);
+}
+
 .town-cards img {
 	display: block;
 	width: 100%;
 	height: 100%;
+	min-height: 0;
 	object-fit: cover;
-	transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
-}
-
-.town-cards li:hover img {
-	transform: scale(1.03);
+	clip-path: polygon(50% 0, 100% 11cqw, 100% 100%, 0 100%, 0 11cqw);
 }
 
 .town-cards div {
@@ -1640,11 +1727,11 @@ dd {
 @media (min-width: 900px) {
 	.town-cards {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 1rem;
+		gap: 1.25rem;
 	}
 
 	.town-cards li {
-		aspect-ratio: 4 / 5;
+		aspect-ratio: 7 / 10;
 	}
 
 	.town-cards div {
@@ -1658,19 +1745,10 @@ dd {
 
 /* ---------- Home: property management ---------- */
 
-.home-manage {
-	background: var(--paper);
-	overflow: hidden;
-}
-
 .home-manage-row {
 	display: grid;
-	gap: 2.25rem;
-	padding-bottom: clamp(3rem, 7vw, 5rem);
-}
-
-.home-manage .photo {
-	margin-inline: calc(-1 * var(--gutter));
+	gap: 3rem;
+	padding-block: clamp(3rem, 7vw, 5.5rem);
 }
 
 .home-manage .photo img {
@@ -1678,21 +1756,18 @@ dd {
 	object-fit: cover;
 }
 
-.home-manage .photo figcaption {
-	padding-inline: var(--gutter);
-}
-
 .home-manage h2 {
 	margin-bottom: 0.9rem;
 }
 
 .home-manage h2 a {
-	color: inherit;
 	text-decoration: none;
 }
 
 .home-manage h2 a:hover {
-	color: var(--crimson);
+	text-decoration: underline;
+	text-decoration-color: currentcolor;
+	text-decoration-thickness: 1px;
 }
 
 .two-ways {
@@ -1702,8 +1777,10 @@ dd {
 }
 
 .two-ways > div {
+	display: flex;
+	flex-direction: column;
 	padding-top: 1.1rem;
-	border-top: 2px solid var(--navy);
+	border-top: 1px solid rgb(255 255 255 / 0.35);
 }
 
 .two-ways :is(h2, h3) {
@@ -1721,7 +1798,8 @@ dd {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.6rem;
-	margin-top: 1.1rem;
+	margin-top: auto;
+	padding-top: 1.1rem;
 }
 
 @media (min-width: 560px) {
@@ -1732,36 +1810,33 @@ dd {
 
 @media (min-width: 1000px) {
 	.home-manage-row {
-		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-		gap: 5rem;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+		gap: clamp(3rem, 5vw, 5rem);
 		align-items: center;
-		padding-block: 0;
 	}
 
-	/* The photo stands on the right and runs to the edge of the screen. */
+	/* The window stands on the right and hangs out of the siding. */
 	.home-manage .photo {
 		order: 1;
 		align-self: stretch;
-		position: relative;
-		margin: 0 calc(-1 * var(--bleed)) 0 0;
+		margin-bottom: calc(-1 * clamp(3rem, 7vw, 5.5rem) - 3.5rem);
 	}
 
 	.home-manage .photo img {
 		height: 100%;
-		min-height: 38rem;
+		min-height: 30rem;
 		aspect-ratio: auto;
 	}
+}
 
-	.home-manage .photo figcaption,
-	.place-photo figcaption {
-		position: absolute;
-		right: 0;
-		bottom: 0;
-		margin: 0;
-		padding: 0.3rem 0.7rem;
-		background: rgb(238 241 246 / 0.9);
-		font-size: 0.75rem;
-	}
+.window figcaption {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	margin: 0;
+	padding: 0.2rem 0.6rem;
+	background: rgb(255 255 255 / 0.9);
+	font-size: 0.75rem;
 }
 
 /* ---------- Rows that scroll sideways ---------- */
@@ -1844,7 +1919,7 @@ dd {
 /* ---------- Home: prices ---------- */
 
 .home-prices {
-	border-top: 1px solid var(--line);
+	background: var(--paper);
 }
 
 .home-prices-row {
@@ -1959,8 +2034,7 @@ dd {
 
 .tiles div {
 	position: relative;
-	margin: -2.4rem 2.5rem 0 0;
-	padding: 1rem 1rem 0 0;
+	padding: 1.1rem 0 0;
 	background: #fff;
 }
 
@@ -1977,7 +2051,7 @@ dd {
 
 .tiles h3 a::after {
 	position: absolute;
-	inset: -40rem -2.5rem 0 0;
+	inset: -40rem 0 0;
 	content: "";
 }
 
@@ -2069,11 +2143,11 @@ dd {
 	}
 }
 
-/* ---------- Home: posts ---------- */
+/* ---------- Posts ---------- */
 
 .post-cards {
 	display: grid;
-	gap: 2.25rem 1.75rem;
+	gap: 2.75rem 1.75rem;
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -2088,18 +2162,19 @@ dd {
 .post-cards img {
 	display: block;
 	width: 100%;
-	margin-bottom: 1rem;
+	margin-bottom: 1.1rem;
 	aspect-ratio: 4 / 3;
 	object-fit: cover;
 }
 
-.post-cards h3 {
-	margin-bottom: 0.4rem;
+.post-cards :is(h2, h3) {
+	margin-bottom: 0.45rem;
+	font-family: var(--serif);
 	font-size: 1.4375rem;
 	line-height: 1.3;
 }
 
-.post-cards a:hover h3 {
+.post-cards a:hover :is(h2, h3) {
 	color: var(--crimson);
 }
 
@@ -2109,9 +2184,54 @@ dd {
 	line-height: 1.55;
 }
 
-@media (min-width: 800px) {
+.post-cards time {
+	display: block;
+	margin-top: 0.6rem;
+	color: var(--navy-mid);
+	font-size: 0.875rem;
+}
+
+@media (min-width: 640px) {
+	.post-cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.post-cards.has-lead > :first-child {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (min-width: 900px) {
 	.post-cards {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	/* The newest post, large. */
+	.post-cards.has-lead {
+		row-gap: 4rem;
+	}
+
+	.post-cards.has-lead > :first-child a {
+		display: grid;
+		grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+		gap: clamp(2rem, 5vw, 4.5rem);
+		align-items: center;
+	}
+
+	.post-cards.has-lead > :first-child img {
+		margin: 0;
+		aspect-ratio: 3 / 2;
+	}
+
+	.post-cards.has-lead > :first-child :is(h2, h3) {
+		margin-bottom: 0.8rem;
+		font-family: var(--display);
+		font-size: clamp(2.2rem, 1.2rem + 2.2vw, 3.1rem);
+		line-height: 1.1;
+	}
+
+	.post-cards.has-lead > :first-child p {
+		font-size: 1.125rem;
 	}
 }
 
@@ -2160,9 +2280,12 @@ dd {
 }
 
 .people-owner {
+	width: min(15rem, 70%);
+	margin: 0 1rem 2.5rem;
+}
+
+.people-owner a {
 	display: block;
-	width: 12.5rem;
-	margin-bottom: 1.75rem;
 }
 
 .people-owner img,
@@ -2171,7 +2294,6 @@ dd {
 	display: block;
 	width: 100%;
 	aspect-ratio: 1;
-	border-radius: var(--radius);
 	object-fit: cover;
 	object-position: 50% 15%;
 }
@@ -2249,14 +2371,19 @@ dd {
 @media (min-width: 900px) {
 	.people {
 		display: grid;
-		grid-template-columns: 12.5rem minmax(0, 1fr);
-		gap: 4rem;
+		grid-template-columns: 20rem minmax(0, 1fr);
+		gap: 5.5rem;
 		align-items: start;
+	}
+
+	.people-owner {
+		width: 100%;
+		margin: 0;
 	}
 }
 
 .words {
-	padding-top: 0;
+	background: var(--paper);
 }
 
 .benoit-reviews {
@@ -2292,6 +2419,16 @@ dd {
 	scroll-margin-top: 7rem;
 }
 
+.text > .benoit-reviews {
+	gap: 1.5rem;
+}
+
+.text > .benoit-reviews > li {
+	padding: clamp(1.4rem, 3vw, 2.4rem);
+	border-radius: var(--radius);
+	background: var(--paper);
+}
+
 .words .benoit-reviews {
 	grid-auto-columns: min(23rem, 82vw);
 	gap: 1.75rem;
@@ -2315,18 +2452,18 @@ dd {
 
 @media (min-width: 900px) {
 	/* The client reviews page: quotes of very different length, so columns rather than rows. */
-	.text:has(> .benoit-reviews) {
+	.sheet:not(.has-form) > .text:has(> .benoit-reviews) {
 		max-width: none;
 	}
 
-	.text > .benoit-reviews {
+	.sheet:not(.has-form) > .text > .benoit-reviews {
 		display: block;
 		columns: 2;
-		column-gap: 5rem;
+		column-gap: 2rem;
 	}
 
-	.text > .benoit-reviews > li {
-		margin-bottom: 3.5rem;
+	.sheet:not(.has-form) > .text > .benoit-reviews > li {
+		margin-bottom: 2rem;
 		break-inside: avoid;
 	}
 }
@@ -2438,14 +2575,18 @@ dd {
 	padding-block: clamp(2.5rem, 6vw, 4.75rem) var(--space);
 }
 
-.page-head {
-	max-width: 56rem;
-	margin-bottom: clamp(2rem, 4vw, 3.25rem);
+.page-head > .wrap {
+	padding-block: clamp(2.25rem, 5vw, 4rem) clamp(2.5rem, 5.5vw, 4.5rem);
 }
 
-.page-head .lead {
-	max-width: 44rem;
-	margin-top: 1.15rem;
+.page-head-text {
+	max-width: 43rem;
+}
+
+.page-head-text .lead,
+.worth-title .lead {
+	max-width: 40rem;
+	margin-top: 1.1rem;
 }
 
 .trail ol {
@@ -2460,24 +2601,24 @@ dd {
 
 .trail li + li::before {
 	margin: 0 0.6rem;
-	color: var(--navy-soft);
 	content: "/";
 }
 
 .trail a {
-	color: var(--navy-mid);
 	text-decoration: none;
 }
 
 .trail a:hover {
-	color: var(--crimson);
+	color: #fff;
 	text-decoration: underline;
 }
 
-.side-form {
+.side-form,
+.ask-form {
 	padding: clamp(1.4rem, 3vw, 2rem);
 	border-radius: var(--radius);
-	background: var(--paper);
+	background: #fff;
+	box-shadow: 0 0 0 1px rgb(32 37 50 / 0.1), 0 1.2rem 2.8rem -0.8rem rgb(20 24 34 / 0.3);
 }
 
 .side-form .benoit-form-grid {
@@ -2538,14 +2679,61 @@ dd {
 		grid-row: 1 / span 3;
 		align-self: end;
 	}
+
+	/* Below a plain head the form reaches up into the siding, so that it is on the first screen. */
+	.page-head + .sheet.has-form {
+		--up: 9rem;
+
+		position: relative;
+		margin-top: calc(-1 * var(--up));
+		padding-top: 0;
+		pointer-events: none;
+	}
+
+	.page-head + .sheet.has-form > * {
+		pointer-events: auto;
+	}
+
+	.page-head + .sheet.has-form > .text:first-child,
+	.page-head + .sheet.has-form > .side-form:first-child + .text {
+		margin-top: calc(var(--up) + 4.25rem);
+	}
+
+	/* Below a window the form starts under its sill. */
+	.place-head:is(.has-photo, .has-map) + .sheet.has-form > .side-form {
+		margin-top: 3rem;
+	}
+
+	.place-head:is(.has-photo, .has-map) + .sheet:not(.has-form) {
+		padding-top: 9rem;
+	}
+}
+
+/* ---------- A question with its form ---------- */
+
+.ask {
+	padding-block: var(--space);
+	background: var(--paper);
+}
+
+.ask-row {
+	display: grid;
+	gap: 2rem 5rem;
+}
+
+.ask h2 {
+	margin-bottom: 1rem;
+}
+
+@media (min-width: 1000px) {
+	.ask-row {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+		align-items: center;
+	}
 }
 
 
 /* ---------- Home value page ---------- */
-
-.worth-head {
-	background: var(--paper);
-}
 
 .worth-head-row {
 	display: grid;
@@ -2553,38 +2741,54 @@ dd {
 	padding-block: clamp(2.5rem, 6vw, 4.5rem);
 }
 
-.worth-head .page-head {
-	margin-bottom: 0;
-}
-
 .worth-form {
 	padding: clamp(1.4rem, 3.5vw, 2.5rem);
 	border-radius: var(--radius);
 	background: #fff;
+	box-shadow: 0 1.4rem 2.6rem -0.6rem rgb(20 24 34 / 0.42);
+	color: var(--body);
 }
 
-.steps {
+.worth-form :is(h2, h3) {
+	color: var(--navy-deep);
+}
+
+.worth-form :focus-visible {
+	outline-color: var(--crimson);
+}
+
+/* Numbered steps, also in the text of a page. */
+.steps,
+.text ol:is(:not([class]), .wp-block-list) {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 	counter-reset: step;
 }
 
-.steps li {
+.text ol:is(:not([class]), .wp-block-list) {
+	margin-bottom: 1.75em;
+	border-bottom: 1px solid var(--line);
+}
+
+.steps li,
+.text ol:is(:not([class]), .wp-block-list) > li {
 	position: relative;
-	padding: 1.15rem 0 1.15rem 3.25rem;
+	margin: 0;
+	padding: 1.15rem 0 1.15rem 3.75rem;
 	border-top: 1px solid var(--line);
-	line-height: 1.55;
+	line-height: 1.6;
 	counter-increment: step;
 }
 
-.steps li::before {
+.steps li::before,
+.text ol:is(:not([class]), .wp-block-list) > li::before {
 	position: absolute;
-	top: 0.85rem;
+	top: 0.95rem;
 	left: 0;
 	color: var(--crimson);
 	font-family: var(--display);
-	font-size: 2.25rem;
+	font-size: 2.5rem;
 	line-height: 1;
 	font-variant-numeric: lining-nums;
 	content: counter(step);
@@ -2594,6 +2798,18 @@ dd {
 	display: block;
 	color: var(--ink);
 	font-weight: 600;
+}
+
+.boards .steps li {
+	border-color: rgb(255 255 255 / 0.25);
+}
+
+.boards .steps :is(li::before, strong) {
+	color: #fff;
+}
+
+.boards .steps li::before {
+	color: #fff;
 }
 
 @media (min-width: 1000px) {
@@ -2621,8 +2837,8 @@ dd {
 }
 
 .text h2 {
-	margin: 2.1em 0 0.65em;
-	font-size: clamp(1.875rem, 1.55rem + 1.1vw, 2.375rem);
+	margin: 1.75em 0 0.65em;
+	font-size: clamp(1.95rem, 1.6rem + 1.3vw, 2.6rem);
 }
 
 .text h3 {
@@ -2647,23 +2863,28 @@ dd {
 	font-weight: 600;
 }
 
-.text ul:not([class]),
-.text ol:not([class]),
-.text ul.wp-block-list,
-.text ol.wp-block-list {
-	margin: 0 0 1.4em;
-	padding-left: 1.3em;
+.text ul:is(:not([class]), .wp-block-list) {
+	margin: 0 0 1.5em;
+	padding: 0;
+	list-style: none;
 }
 
-.text ul:not([class]) li,
-.text ol:not([class]) li,
-.text .wp-block-list li {
-	margin-bottom: 0.5em;
-	padding-left: 0.2em;
+/* The roof of the logo in front of every point. */
+.text ul:is(:not([class]), .wp-block-list) > li {
+	position: relative;
+	margin-bottom: 0.6em;
+	padding-left: 1.7em;
 }
 
-.text ::marker {
-	color: var(--field);
+.text ul:is(:not([class]), .wp-block-list) > li::before {
+	position: absolute;
+	top: 0.58em;
+	left: 0;
+	width: 0.85em;
+	height: 0.48em;
+	background: var(--crimson);
+	clip-path: polygon(50% 0, 100% 100%, 0 100%);
+	content: "";
 }
 
 .text .wp-block-table {
@@ -2736,17 +2957,19 @@ dd {
 	object-fit: cover;
 }
 
-.narrow-form {
-	max-width: 40rem;
-	margin-top: 1.75rem;
-}
-
+/* Cards that lie half on the siding and half on the page. */
 .contact-head {
-	padding-bottom: clamp(2.5rem, 5vw, 4rem);
+	position: relative;
+	margin-top: -2.5rem;
+	padding-block: 0 clamp(3rem, 6vw, 4.75rem);
 }
 
-.contact-head .quick {
-	max-width: 56rem;
+.page-head:has(+ .contact-head) > .wrap {
+	padding-bottom: 5.5rem;
+}
+
+.contact-head > .quick + .text {
+	margin-top: clamp(2.5rem, 5vw, 3.5rem);
 }
 
 .contact-team {
@@ -2757,7 +2980,7 @@ dd {
 	font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.5rem);
 }
 
-.contact-team > h2 {
+.contact-team .wrap > h2 {
 	margin-bottom: 1.5rem;
 }
 
@@ -2766,36 +2989,31 @@ dd {
 	padding-top: var(--space);
 }
 
-@media (min-width: 900px) {
-	.contact-head .quick {
-		grid-template-columns: repeat(4, 1fr);
-		max-width: none;
-	}
-
-	.contact-head .quick a {
-		padding-right: 1.15rem;
-	}
-
-	.contact-head .quick .icon {
-		display: none;
-	}
+.about-photo {
+	width: min(15rem, 70%);
+	margin: 0 1rem 3rem;
 }
 
-.about-photo {
-	width: 12.5rem;
-	margin-bottom: 2rem;
+.about-photo figcaption {
+	position: static;
+	padding: 0.7rem 0.3rem 0.5rem;
+	background: none;
+	font-size: 0.9375rem;
 }
 
 @media (min-width: 900px) {
 	.about {
 		display: grid;
-		grid-template-columns: 12.5rem minmax(0, 45rem);
-		column-gap: 4rem;
+		grid-template-columns: 20rem minmax(0, 43rem);
+		column-gap: 5.5rem;
 		align-items: start;
 	}
 
-	.about .page-head {
-		grid-column: 1 / -1;
+	.about-photo {
+		position: sticky;
+		top: 8rem;
+		width: 100%;
+		margin: 0;
 	}
 
 	.about > .text:not(.about-photo + .text) {
@@ -2805,15 +3023,8 @@ dd {
 
 /* ---------- Town and building guides ---------- */
 
-.place-head {
-	background: var(--paper);
-	overflow: hidden;
-}
-
 .place-text {
-	position: relative;
-	z-index: 2;
-	padding-block: clamp(2.5rem, 6vw, 4.5rem);
+	padding-block: clamp(2.25rem, 5vw, 4rem);
 }
 
 .place-text .lead {
@@ -2832,8 +3043,22 @@ dd {
 	margin-top: 1.75rem;
 }
 
-.place-photo {
-	margin-inline: calc(-1 * var(--gutter));
+/* On phones the window hangs half out of the siding. */
+.place-head .window {
+	margin: 0 0.75rem -2.75rem;
+}
+
+/* A map needs the whole width there: its names are placed for a map as wide as the phone. */
+@media (max-width: 599.98px) {
+	.place-head .place-map {
+		margin-inline: calc(-1 * var(--gutter));
+		border-inline: 0;
+	}
+
+	.place-head .place-map::after {
+		right: 0;
+		left: 0;
+	}
 }
 
 .place-photo img {
@@ -2841,15 +3066,13 @@ dd {
 	object-fit: cover;
 }
 
-@media (max-width: 999.98px) {
-	.place-photo figcaption {
-		padding: 0 var(--gutter) 1rem;
-	}
+.place-head:has(.window) + * {
+	padding-top: clamp(5.5rem, 10vw, 6.5rem);
 }
 
 .place-address {
 	margin: 0.9rem 0 0;
-	color: var(--ink);
+	color: #fff;
 	font-weight: 600;
 }
 
@@ -2857,9 +3080,9 @@ dd {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 1.4rem 2rem;
-	margin-top: 2rem;
+	margin-top: 2.25rem;
 	padding-top: 1.5rem;
-	border-top: 2px solid var(--navy);
+	border-top: 1px solid rgb(255 255 255 / 0.35);
 }
 
 @media (min-width: 700px) and (max-width: 999.98px) {
@@ -2869,14 +3092,13 @@ dd {
 }
 
 .place-facts dt {
-	color: var(--navy-mid);
 	font-size: 0.9375rem;
 	font-weight: 500;
 	line-height: 1.4;
 }
 
 .place-facts dd {
-	color: var(--navy-deep);
+	color: #fff;
 	font-family: var(--display);
 	font-size: clamp(1.9rem, 1.6rem + 0.9vw, 2.4rem);
 	line-height: 1.2;
@@ -2884,14 +3106,14 @@ dd {
 
 .place-facts small {
 	display: block;
-	color: var(--navy-mid);
+	color: #cdd3e2;
 	font-family: var(--sans);
 	font-size: 0.875rem;
 	line-height: 1.4;
 }
 
-.place-map {
-	margin-inline: calc(-1 * var(--gutter));
+.place-map .map {
+	background: var(--paper);
 	overflow: hidden;
 }
 
@@ -2902,22 +3124,22 @@ dd {
 .town-index {
 	margin: 2rem 0 0;
 	padding: 0;
-	border-top: 2px solid var(--navy);
+	border-top: 1px solid rgb(255 255 255 / 0.35);
 	list-style: none;
 }
 
 .town-index a {
 	display: block;
 	padding: 0.9rem 0;
-	border-bottom: 1px solid var(--line);
-	color: var(--body);
+	border-bottom: 1px solid rgb(255 255 255 / 0.2);
+	color: inherit;
 	line-height: 1.5;
 	text-decoration: none;
 }
 
 .town-index strong {
 	display: block;
-	color: var(--navy-deep);
+	color: #fff;
 	font-family: var(--display);
 	font-size: 1.75rem;
 	font-weight: 400;
@@ -2925,25 +3147,70 @@ dd {
 }
 
 .town-index a:hover strong {
-	color: var(--crimson);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.15em;
+}
+
+.town-photos {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+	gap: 1.5rem 1.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.town-photos a {
+	display: block;
+	text-decoration: none;
+}
+
+.town-photos img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+
+.town-photos strong {
+	display: block;
+	margin-top: 0.6rem;
+	color: inherit;
+	font-family: var(--serif);
+	font-size: 1.25rem;
+	font-weight: 400;
 }
 
 @media (min-width: 1000px) {
-	.has-map .place-row {
-		display: grid;
-		grid-template-columns: minmax(0, 35rem) minmax(0, 1fr);
-		min-height: 38rem;
+	.town-photos {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 
-	.has-map .place-text {
+	.place-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+		gap: clamp(3rem, 5vw, 5rem);
+	}
+
+	.place-text {
 		align-self: center;
 	}
 
-	.place-map {
-		display: grid;
-		align-items: center;
-		margin: 0 calc(-1 * var(--bleed)) 0 1rem;
-		mask-image: linear-gradient(to right, transparent, #000 16%);
+	/* The window hangs out of the siding. */
+	.place-head .window {
+		align-self: stretch;
+		min-height: 29rem;
+		margin: 3.5rem 0 -4rem;
+	}
+
+	.place-head .place-map {
+		align-self: end;
+		min-height: 0;
+	}
+
+	.place-head:not(.has-map, .has-photo) .place-row {
+		display: block;
 	}
 
 	.place-head:not(.has-map, .has-photo) .place-text {
@@ -2954,26 +3221,77 @@ dd {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 
-	/* The photo stands on the right and runs to the edge of the screen. */
-	.has-photo .place-row {
-		display: grid;
-		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-		gap: 5rem;
-		align-items: center;
-		min-height: 36rem;
-	}
-
-	.place-photo {
-		position: relative;
-		align-self: stretch;
-		margin: 0 calc(-1 * var(--bleed)) 0 0;
-	}
-
 	.place-photo img {
 		position: absolute;
 		inset: 0;
 		height: 100%;
 		aspect-ratio: auto;
+	}
+}
+
+/* ---------- Homes across the page, and the sections of a town guide ---------- */
+
+.place-homes {
+	padding-block: var(--space);
+	background: var(--paper);
+}
+
+.place-homes .benoit-listings + .section-head {
+	margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+.guide {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: clamp(3.25rem, 7vw, 5.5rem) clamp(3rem, 6vw, 5.5rem);
+	padding-block: var(--space);
+}
+
+.guide h2 {
+	margin-bottom: 1.4rem;
+}
+
+.guide > section > :last-child {
+	margin-bottom: 0;
+}
+
+@media (min-width: 1000px) {
+	.place-homes .benoit-listings {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 1.5rem;
+	}
+
+	.guide {
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+	}
+
+	.guide > :is(.is-wide, .faq, .sources) {
+		grid-column: 1 / -1;
+	}
+
+	/* The question beside its answers. */
+	.guide .faq {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+		column-gap: clamp(3rem, 6vw, 5.5rem);
+	}
+
+	.guide .faq h2 {
+		grid-row: 1 / span 20;
+	}
+
+	.guide .faq details {
+		grid-column: 2;
+	}
+
+	.guide .is-wide .areas {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: clamp(3rem, 6vw, 5.5rem);
+	}
+
+	.guide .is-wide .areas > div:nth-child(2) {
+		border-top: 2px solid var(--navy);
 	}
 }
 
@@ -3013,10 +3331,6 @@ dd {
 
 .areas dt a:hover {
 	color: var(--crimson);
-}
-
-.more-link {
-	margin: 1.5rem 0 0;
 }
 
 @media (min-width: 640px) {
@@ -3135,7 +3449,6 @@ dd {
 }
 
 .sources {
-	margin-top: 3.5rem;
 	font-size: 0.9375rem;
 	line-height: 1.55;
 }
@@ -3151,8 +3464,16 @@ dd {
 	list-style: none;
 }
 
-.sources ul:not([class]) li {
+.sources ul:not([class]) > li {
 	padding: 0;
+}
+
+.sources ul:not([class]) > li::before {
+	content: none;
+}
+
+.text .sources {
+	margin-top: 3.5rem;
 }
 
 .sources li {
@@ -3169,7 +3490,7 @@ dd {
 .report-summary {
 	margin-bottom: 2rem;
 	padding: 1.5rem 1.75rem;
-	border-left: 3px solid var(--crimson);
+	border-radius: var(--radius);
 	background: var(--paper);
 	color: var(--ink);
 }
@@ -3250,8 +3571,15 @@ dd {
 	object-position: 50% 15%;
 }
 
-.team .initials {
-	font-size: 2.75rem;
+/* No portrait yet: the letters on siding. */
+.team .initials,
+.person-photo .initials {
+	--board: 1.25rem;
+
+	background: linear-gradient(to bottom, rgb(255 255 255 / 0.08) 0 1px, transparent 1px calc(100% - 3px), rgb(20 24 34 / 0.34) calc(100% - 1px)) 0 0 / 100% var(--board) var(--navy);
+	color: #fff;
+	font-family: var(--display);
+	font-size: 3.25rem;
 }
 
 .team h2 {
@@ -3288,31 +3616,59 @@ dd {
 }
 
 .person-photo {
-	width: 12.5rem;
-	aspect-ratio: 1;
-	margin-bottom: 1.75rem;
+	width: 9.5rem;
+	margin: 0 0.75rem 2.25rem;
 }
 
 .person-photo .initials {
-	border-radius: var(--radius);
-	font-size: 3.25rem;
+	aspect-ratio: 1;
 }
 
-.person-actions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.75rem;
-	margin-bottom: 1.75rem;
+@media (min-width: 700px) {
+	.person-head > .wrap {
+		display: flex;
+		gap: 3rem;
+		align-items: center;
+	}
+
+	.person-photo {
+		flex: none;
+		width: 15rem;
+		margin: 0 0 0 0.5rem;
+	}
 }
 
 /* ---------- Home search ---------- */
 
-.is-search .page-head {
-	margin-bottom: 1.25rem;
+/* The filters are a card that lies half on the siding. */
+.is-search {
+	padding-top: 0;
+}
+
+.is-search form.benoit-search-form,
+.sheet > .benoit-search-box:first-child {
+	margin-top: -2.4rem;
+	padding: 0.75rem;
+	border-radius: var(--radius);
+	box-shadow: 0 0 0 1px rgb(32 37 50 / 0.1), 0 0.9rem 2rem -0.6rem rgb(20 24 34 / 0.32);
+}
+
+.sheet > .benoit-search-box:first-child {
+	position: relative;
+	border: 0;
+}
+
+.sheet:has(> .benoit-search-box:first-child) {
+	padding-top: 0;
+}
+
+:is([data-benoit-swap="head"], .page-head:has(+ .sheet > .benoit-search-box:first-child)) > .wrap,
+[data-benoit-swap="head"] .page-head > .wrap {
+	padding-bottom: 4.5rem;
 }
 
 .is-framed + .town-cards {
-	margin-top: 2.5rem;
+	margin-top: 3.5rem;
 }
 
 /* The filters stay in reach below the header. */
@@ -3337,8 +3693,8 @@ dd {
 	display: inline-block;
 	margin: 0 0 1rem;
 	padding: 0.3rem 0.85rem;
-	background: var(--navy);
-	color: #fff;
+	background: #fff;
+	color: var(--navy-deep);
 	font-size: 0.9375rem;
 	font-weight: 600;
 	line-height: 1.5;
@@ -3347,6 +3703,7 @@ dd {
 .listing-status.is-sale,
 .listing-status.is-rent {
 	background: var(--crimson);
+	color: #fff;
 }
 
 .listing-price {
@@ -3355,14 +3712,14 @@ dd {
 	align-items: baseline;
 	gap: 0.25rem 1.5rem;
 	margin: 1rem 0 0;
-	color: var(--navy-deep);
+	color: #fff;
 	font-family: var(--display);
-	font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
+	font-size: clamp(2.3rem, 1.7rem + 2vw, 3.4rem);
 	line-height: 1.2;
 }
 
 .listing-price span {
-	color: var(--body);
+	color: #dfe3ee;
 	font-family: var(--sans);
 	font-size: 1.125rem;
 }
@@ -3372,19 +3729,30 @@ dd {
 }
 
 .listing-open strong {
-	color: var(--ink);
+	color: #fff;
 	font-weight: 600;
+}
+
+/* The photos start on the siding. */
+.listing-head:has(+ .wrap > .gallery) > .wrap {
+	padding-bottom: 6rem;
 }
 
 .gallery {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
-	gap: 0.5rem;
-	margin-bottom: clamp(2rem, 4vw, 3.25rem);
+	gap: clamp(5px, 0.6vw, 8px);
+	margin-top: -3.5rem;
+	position: relative;
+	border: solid #fff;
+	border-width: clamp(5px, 0.6vw, 8px);
+	background: #fff;
+	box-shadow: 0 0 0 1px rgb(32 37 50 / 0.1), 0 1.4rem 2.6rem -0.8rem rgb(20 24 34 / 0.4);
 }
 
 .gallery a {
 	display: block;
+	min-height: 0;
 	background: var(--mist);
 	overflow: hidden;
 }
@@ -3395,7 +3763,7 @@ dd {
 }
 
 /* On phones the last photo is large too when it would stand alone in its row. */
-@media (max-width: 599.98px) {
+@media (max-width: 759.98px) {
 	.gallery a:nth-child(even):last-of-type {
 		grid-column: 1 / -1;
 	}
@@ -3447,10 +3815,42 @@ dd {
 	color: var(--crimson);
 }
 
-/* Small ones in one row under the large one. */
-@media (min-width: 600px) {
+/* The small ones stand beside the large one. */
+@media (min-width: 760px) {
 	.gallery {
-		grid-template-columns: repeat(var(--small, 2), 1fr);
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+		grid-template-rows: repeat(2, minmax(0, 1fr));
+		height: clamp(24rem, 44vw, 38rem);
+	}
+
+	.gallery:is(.has-1, .has-2, .has-3) {
+		grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+	}
+
+	.gallery.has-3 {
+		grid-template-rows: repeat(3, minmax(0, 1fr));
+	}
+
+	.gallery:is(.has-0, .has-1) {
+		grid-template-rows: minmax(0, 1fr);
+	}
+
+	.gallery.has-0 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.gallery a:first-child {
+		grid-column: 1;
+		grid-row: 1 / -1;
+	}
+
+	.gallery img {
+		aspect-ratio: auto;
+	}
+
+	.gallery-more {
+		grid-column: 1 / -1;
+		grid-row: 1 / -1;
 	}
 }
 
@@ -3458,7 +3858,8 @@ dd {
 	margin-top: 2.25rem;
 }
 
-.listing .benoit-listing-credit {
+.listing-head .benoit-listing-credit {
+	color: #cdd3e2;
 	font-size: 0.9375rem;
 }
 
@@ -3471,11 +3872,41 @@ dd {
 
 .listing-tools button {
 	padding-inline: 1.1rem;
-	border: 1px solid var(--field);
 }
 
-.listing-tools button:hover {
-	border-color: currentcolor;
+@media (min-width: 1000px) {
+	/* The address on the left, the price on the right. */
+	.listing-head > .wrap {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 4rem;
+	}
+
+	.listing-head > .wrap > * {
+		grid-column: 1;
+	}
+
+	.listing-head .listing-status {
+		justify-self: start;
+	}
+
+	.listing-head .listing-price {
+		grid-column: 2;
+		grid-row: 3;
+		flex-direction: column;
+		align-self: end;
+		align-items: flex-end;
+		margin: 0;
+		text-align: right;
+	}
+
+	.listing-head .listing-tools {
+		grid-column: 2;
+		grid-row: 4 / span 3;
+		align-self: start;
+		justify-content: flex-end;
+		margin-top: 0.8rem;
+	}
 }
 
 .listing-direct {
@@ -3524,10 +3955,11 @@ dd {
 }
 
 .similar {
-	padding-bottom: var(--space);
+	padding-block: var(--space);
+	background: var(--paper);
 }
 
-.similar > h2 {
+.similar h2 {
 	margin-bottom: 1.75rem;
 }
 
@@ -3660,7 +4092,7 @@ dd {
 
 .benoit-empty {
 	padding: 1.25rem 1.5rem;
-	border-left: 3px solid var(--navy-soft);
+	border-radius: var(--radius);
 	background: var(--paper);
 }
 
@@ -3678,66 +4110,13 @@ dd {
 
 /* ---------- Blog and search ---------- */
 
-.post-list {
-	display: grid;
-	margin: 0;
-	padding: 0;
-	border-top: 2px solid var(--navy);
-	list-style: none;
-}
-
-.post-list a {
-	display: grid;
-	gap: 1.25rem 2.5rem;
-	padding: 1.75rem 0;
-	border-bottom: 1px solid var(--line);
-	color: var(--body);
-	text-decoration: none;
-}
-
-.post-list img {
-	display: block;
-	width: 100%;
-	aspect-ratio: 4 / 3;
-	object-fit: cover;
-}
-
-.post-list :is(h2, h3) {
-	margin-bottom: 0.5rem;
-	font-family: var(--display);
-	font-size: clamp(1.7rem, 1.4rem + 1.1vw, 2.2rem);
-	line-height: 1.15;
-}
-
-.post-list a:hover :is(h2, h3) {
-	color: var(--crimson);
-}
-
-.post-text {
-	display: block;
-	max-width: 42em;
-}
-
-.post-list time {
-	display: block;
-	margin-top: 0.6rem;
-	color: var(--navy-mid);
-	font-size: 0.9375rem;
-}
-
-@media (min-width: 700px) {
-	.post-list a:has(img) {
-		grid-template-columns: 17.5rem minmax(0, 1fr);
-		align-items: center;
-	}
-}
-
 .more-posts {
-	padding-bottom: var(--space);
+	padding-block: var(--space);
+	background: var(--paper);
 }
 
-.more-posts > h2 {
-	margin-bottom: 1.5rem;
+.more-posts h2 {
+	margin-bottom: 1.75rem;
 }
 
 .site-search {
@@ -3796,10 +4175,26 @@ dd {
 /* ---------- Footer ---------- */
 
 .site-footer {
+	--street: clamp(4rem, 7vw, 6.5rem);
+
+	position: relative;
+	margin-top: calc(var(--street) + 1.5rem);
 	background: var(--navy-deep);
 	color: #c3cadb;
 	font-size: 1rem;
 	line-height: 1.6;
+}
+
+/* Our street, with one red roof. */
+.site-footer::before {
+	position: absolute;
+	bottom: 100%;
+	left: 0;
+	width: 100%;
+	height: var(--street);
+	background: url("../images/street.svg") 47.5% 100% / auto 100% repeat-x;
+	content: "";
+	pointer-events: none;
 }
 
 .site-footer a {
@@ -4057,11 +4452,12 @@ html:has(.quick-window[open]) {
 
 /* ---------- Quick link pages ---------- */
 
+/* A white card on the siding. */
 .go-header {
 	display: grid;
 	place-items: center;
 	padding: 1.1rem var(--gutter);
-	border-bottom: 1px solid var(--line);
+	background: #fff;
 }
 
 .go-header img {
@@ -4071,9 +4467,14 @@ html:has(.quick-window[open]) {
 }
 
 .go {
-	max-width: 37rem;
-	margin-inline: auto;
-	padding: clamp(1.75rem, 5vw, 3rem) 1.25rem 2.5rem;
+	max-width: 41rem;
+	margin: clamp(0.75rem, 4vw, 3rem) auto 0;
+	width: calc(100% - 1.5rem);
+	padding: clamp(1.5rem, 4.5vw, 2.75rem);
+	border-radius: var(--radius);
+	background: #fff;
+	box-shadow: 0 1.4rem 2.6rem -0.6rem rgb(20 24 34 / 0.42);
+	color: var(--body);
 }
 
 .go h1 {
@@ -4113,12 +4514,19 @@ html:has(.quick-window[open]) {
 }
 
 .go-footer {
-	max-width: 37rem;
+	max-width: 41rem;
 	margin-inline: auto;
-	padding: 0 1.25rem 2.5rem;
-	color: var(--navy-mid);
+	padding: 1.5rem clamp(1.5rem, 4.5vw, 2.75rem) 2.5rem;
 	font-size: 0.875rem;
 	line-height: 1.5;
+}
+
+.go-footer a {
+	color: #fff;
+}
+
+.go-footer :focus-visible {
+	outline-color: #fff;
 }
 
 /* ---------- Print ---------- */
@@ -4142,7 +4550,7 @@ html:has(.quick-window[open]) {
 	.place-actions,
 	.listing-tools,
 	.listing-links,
-	.similar > :not(.benoit-mls-notice),
+	.similar > .wrap > :not(.benoit-mls-notice),
 	.gallery a:nth-child(n + 4),
 	.gallery-more,
 	.my-forms,
@@ -4159,6 +4567,37 @@ html:has(.quick-window[open]) {
 
 	body {
 		color: #000;
+	}
+
+	.boards,
+	.is-quick-link {
+		background: none;
+		color: #000;
+	}
+
+	.boards :is(h1, h2, h3, p, strong, span, dt, dd, small, .benoit-listing-credit) {
+		color: #000;
+	}
+
+	.window,
+	.gallery {
+		border: 0;
+		box-shadow: none;
+	}
+
+	.gallery {
+		height: auto;
+		margin-top: 0;
+	}
+
+	.page-head > .wrap,
+	.listing-head:has(+ .wrap > .gallery) > .wrap {
+		padding-block: 1rem;
+	}
+
+	.window::after,
+	.site-footer::before {
+		content: none;
 	}
 
 	.site-header,

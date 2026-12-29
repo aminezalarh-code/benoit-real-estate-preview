@@ -526,7 +526,7 @@ export const makeSearch = (data, now = bostonTime()) => {
 		return {
 			filters,
 			title: main || [...full].length > 65 ? `${name}${onPage}` : full,
-			head: `<header class="page-head">${main ? '' : `<nav class="trail" aria-label="Breadcrumb"><ol>${trail.map(([text, link]) => `<li><a href="${esc(link)}">${esc(text)}</a></li>`).join('')}</ol></nav>`}<h1>${esc(heading)}</h1>${main ? `<p class="lead">${esc(listings.lead)}</p>` : ''}</header>`,
+			head: `<header class="page-head boards"><div class="wrap"><div class="page-head-text">${main ? '' : `<nav class="trail" aria-label="Breadcrumb"><ol>${trail.map(([text, link]) => `<li><a href="${esc(link)}">${esc(text)}</a></li>`).join('')}</ol></nav>`}<h1>${esc(heading)}</h1>${main ? `<p class="lead">${esc(listings.lead)}</p>` : ''}</div></div></header>`,
 			form: form(filters),
 			results: results(filters),
 			more: more(filters, main),
