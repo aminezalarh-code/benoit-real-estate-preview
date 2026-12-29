@@ -74,6 +74,7 @@
 	--sans: "Franklin", "Franklin Fallback", Arial, sans-serif;
 
 	--radius: 3px;
+	--soft: 12px; /* Corners of photos and maps. */
 	--page: 82rem;
 	--gutter: clamp(1.25rem, 4.6vw, 3.5rem);
 	--bleed: max(var(--gutter), (100vw - var(--page)) / 2 + var(--gutter));
@@ -310,6 +311,7 @@ dd {
 	position: relative;
 	border: solid #fff;
 	border-width: clamp(6px, 0.9vw, 11px);
+	border-radius: var(--soft) var(--soft) 0 0;
 	background: #fff;
 	box-shadow: 0 0 0 1px rgb(32 37 50 / 0.12), 0 1.4rem 2.6rem -0.6rem rgb(20 24 34 / 0.42);
 }
@@ -321,6 +323,7 @@ dd {
 	bottom: calc(-1.7 * clamp(6px, 0.9vw, 11px));
 	left: calc(-1 * clamp(12px, 1.7vw, 22px));
 	height: clamp(8px, 1vw, 13px);
+	border-radius: 3px;
 	background: #fff;
 	box-shadow: 0 0 0 1px rgb(32 37 50 / 0.12), 0 6px 8px -2px rgb(20 24 34 / 0.28);
 	content: "";
@@ -687,6 +690,11 @@ dd {
 .map {
 	position: relative;
 	width: 100%;
+}
+
+:is(.window, .map-search, .listing-map) > .map {
+	border-radius: calc(var(--soft) - 4px);
+	overflow: hidden;
 }
 
 .map > svg {
@@ -1657,6 +1665,21 @@ dd {
 	clip-path: polygon(50% 0, 100% 11cqw, 100% 100%, 0 100%, 0 11cqw);
 }
 
+/* Browsers that can draw curves in a clip also round the eaves, the ridge and the lower corners. */
+@supports (clip-path: shape(from 0 0, curve to 1px 1px with 0 1px)) {
+	.town-cards img {
+		clip-path: shape(from 0 calc(11cqw + 10px), curve to 11px calc(11cqw - 2.4px) with 0 11cqw, line to calc(50% - 14px) 3.1px, curve to calc(50% + 14px) 3.1px with 50% 0, line to calc(100% - 11px) calc(11cqw - 2.4px), curve to 100% calc(11cqw + 10px) with 100% 11cqw, line to 100% 100%, line to 0 100%, close);
+	}
+
+	.town-cards li::before {
+		clip-path: shape(from 0 100%, curve to 11px calc(11cqw - 2.4px) with 0 11cqw, line to calc(50% - 14px) 3.1px, curve to calc(50% + 14px) 3.1px with 50% 0, line to calc(100% - 11px) calc(11cqw - 2.4px), curve to 100% 100% with 100% 11cqw, line to 50% 9px, close);
+	}
+}
+
+.town-cards :is(img, div) {
+	border-radius: 0 0 var(--soft) var(--soft);
+}
+
 .town-cards div {
 	position: relative;
 	align-self: end;
@@ -2016,11 +2039,13 @@ dd {
 }
 
 .tiles li {
+	border-radius: var(--soft) var(--soft) 0 0;
 	position: relative;
 	overflow: hidden;
 }
 
 .tiles img {
+	border-radius: var(--soft);
 	display: block;
 	width: 100%;
 	aspect-ratio: 3 / 2;
@@ -2160,6 +2185,7 @@ dd {
 }
 
 .post-cards img {
+	border-radius: var(--soft);
 	display: block;
 	width: 100%;
 	margin-bottom: 1.1rem;
@@ -2938,6 +2964,11 @@ dd {
 .photo img {
 	display: block;
 	width: 100%;
+	border-radius: var(--soft);
+}
+
+.window img {
+	border-radius: calc(var(--soft) - 4px);
 }
 
 .photo figcaption,
@@ -3053,6 +3084,11 @@ dd {
 	.place-head .place-map {
 		margin-inline: calc(-1 * var(--gutter));
 		border-inline: 0;
+		border-radius: 0;
+	}
+
+	.place-head .place-map > .map {
+		border-radius: 0;
 	}
 
 	.place-head .place-map::after {
@@ -3167,6 +3203,7 @@ dd {
 }
 
 .town-photos img {
+	border-radius: var(--soft);
 	display: block;
 	width: 100%;
 	aspect-ratio: 4 / 3;
@@ -3559,7 +3596,7 @@ dd {
 	max-width: 13rem;
 	aspect-ratio: 1;
 	margin-bottom: 1rem;
-	border-radius: var(--radius);
+	border-radius: var(--soft);
 	overflow: hidden;
 }
 
@@ -3746,11 +3783,13 @@ dd {
 	position: relative;
 	border: solid #fff;
 	border-width: clamp(5px, 0.6vw, 8px);
+	border-radius: var(--soft);
 	background: #fff;
 	box-shadow: 0 0 0 1px rgb(32 37 50 / 0.1), 0 1.4rem 2.6rem -0.8rem rgb(20 24 34 / 0.4);
 }
 
 .gallery a {
+	border-radius: calc(var(--soft) - 4px);
 	display: block;
 	min-height: 0;
 	background: var(--mist);
@@ -3934,6 +3973,7 @@ dd {
 
 .listing-map {
 	--thin: 0.6;
+	border-radius: var(--soft);
 	margin-bottom: 1.5rem;
 	background: var(--paper);
 	overflow: hidden;

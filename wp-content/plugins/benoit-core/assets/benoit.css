@@ -14,6 +14,7 @@
 	--ink: #2c3344;
 	--display: Georgia, serif;
 	--radius: 4px;
+	--soft: 12px;
 }
 
 /* ---------- Buttons ---------- */
@@ -654,6 +655,7 @@
 	display: block;
 	aspect-ratio: 4 / 3;
 	margin: 0 0 0.7rem;
+	border-radius: var(--soft);
 	overflow: hidden;
 	background: var(--mist);
 }
